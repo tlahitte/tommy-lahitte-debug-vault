@@ -58,9 +58,9 @@ You need Blender only to change the source scene.
 | Reset the discoveries | Open the clues. Select **Hide the prints again**. |
 | Browse without movement | Select **Index**. Select a photograph to open the viewer. |
 
-A new visitor can select 45 photographs in the filmstrip.
+A new visitor can select 95 photographs in the filmstrip.
 Each discovery adds one photograph to the filmstrip and the index.
-If WebGL2 fails, the index gives access to all 48 photographs.
+If WebGL2 fails, the index gives access to all 98 photographs.
 
 ## Select the correct file
 
@@ -161,9 +161,12 @@ A renamed copy can fail this check.
 Different exposures of the same subject can pass.
 Compare the photographs visually before publication.
 
-The current atlas measures 2016 × 2016 pixels.
-Each cell measures 288 × 288 pixels.
+The current atlas measures 2040 × 2040 pixels.
+Each cell measures 204 × 204 pixels.
 Four pixels of edge padding protect each side.
+Use the same request mode for the filmstrip and the 3D atlas.
+Check that the browser requests the atlas once.
+The script limits the atlas to 2048 pixels per side.
 The rectangle contains `[left, top, width, height]` in pixels.
 Use this rectangle for the visible area.
 Keep the padding outside the image.
@@ -194,14 +197,15 @@ The side walls are at X = ±4.8. The end walls are at Z = ±6.
 | `center` | Sets the location anchor in world coordinates `[x, y, z]`. |
 | `rotation` | Sets a unit quaternion in Three.js order `[x, y, z, w]`. Local positive Z points out of the print. |
 | `bounds` | Limits the print width and height. The outer frame needs additional space. |
+| `finish` | Selects the special frame for *In bloom*. Omit this field for the standard finish. |
 | `supportY` | Sets the height of the support surface for an upright furniture frame. |
 
 | Kind | Count | Mounting method |
 | --- | ---: | --- |
 | `wall` | 5 | Large wall frame with a label below it |
-| `mosaic` | 26 | Small wall frame in a group |
+| `mosaic` | 72 | Small wall frame in a group |
 | `diptych` | 2 | One of two frames near a corner |
-| `divider` | 6 | Small frame on a painted partition |
+| `divider` | 10 | Small frame on a painted partition |
 | `suspended` | 2 | Single-sided print with rails and wires |
 | `hidden` | 7 | Upright frame on furniture or flat print on the bench |
 
@@ -216,8 +220,13 @@ print height = source height × scale
 ```
 
 For example, a 3000 × 2000 image fits a 0.60 × 0.60 m space at 0.60 × 0.40 m.
-A mosaic frame multiplies both dimensions by 1.19.
+A standard mosaic frame multiplies both dimensions by 1.19.
 Its outer dimensions are 0.714 × 0.476 m.
+
+The frame for *In bloom* uses the `walnut-brass` finish.
+It has a wider ivory mat and a brass strip inside the walnut frame.
+The outer dimensions are 1.36 times the print dimensions.
+Keep the original print size and location when you change the finish.
 
 1. Change the two limits in `bounds`.
 2. Check the space around the outer frame.
@@ -228,6 +237,12 @@ Do not change the texture coordinates to fill a frame.
 Use the same plane dimensions for both views.
 
 ### Move a print
+
+The first 48 locations preserve the original installation.
+The next 50 locations use the four walls and the inward faces of the two partitions.
+Keep new frames flush with the support surface.
+The local positive Z axis must point towards the room interior.
+Check the lamp in the reading corner from each camera position.
 
 1. Find its ID in `layout.json`.
 2. For a wall print, move the anchor parallel to the wall.
@@ -258,7 +273,7 @@ Only three require discovery.
 4. Select the clue. Check that the small print is visible.
 5. Select the print. Check that it appears once in the filmstrip.
 6. Reload the page. Check that the discovery persists.
-7. Reset the discoveries. Check that the initial count returns to 45.
+7. Reset the discoveries. Check that the initial count returns to 95.
 
 The browser stores discovered IDs under `still-hours:found:collection-1`.
 Keep this key for routine changes.
@@ -299,6 +314,40 @@ Keep plants clear of the prints.
 A visitor must be able to walk around the partitions.
 The focus camera can pass above a seat.
 
+## Adjust the lighting
+
+Use `lightRoom()` in `scene.ts` for the three real-time lights.
+
+| Light | Purpose |
+| --- | --- |
+| Hemisphere light | Supplies diffuse light from the sky and reflected light from the floor. |
+| Directional light | Adds highlights to the benches, frames, and floor finish. |
+| Point light | Lights the furniture and frames near the floor lamp. |
+
+Keep the photographs on unlit materials with sRGB textures.
+Compare a print with the same image in the viewer after each change.
+The room lights must have no effect on the image colors.
+
+The wall textures contain the track lighting.
+The floor texture contains the light and shadows from the skylight.
+The floor material uses this texture as its emission map.
+Its diffuse color is black to prevent a second diffuse light contribution.
+The specular highlight changes with the camera position.
+The frame shadows use one shared texture.
+The renderer does not need a real-time shadow map.
+
+To reproduce the current light in Blender, use a temporary copy of the scene.
+
+1. Disable shadow visibility for the two skylight panes. Keep the glazing bars visible to shadow rays.
+2. Set the daylight emission strength to 2.35. Set the exposure to −0.25.
+3. Aim a sun along the Blender vector `[-0.39, 0.26, -1]`. Set its strength to 3.1 and its angle to 0.043 radians.
+4. Set the end track lights to 62 W. Set the side track lights to 79 W.
+5. Aim a soft 17 W spot at *In bloom* from `[-4.04, -5.12, 4.04]` in Blender coordinates.
+6. Bake the walls and floor in Cycles. Keep the suspended panels in the shadow calculation.
+7. Export the bench slats and cushions with normals and lit materials. Keep the other architectural surfaces unlit.
+8. Update the model and texture URLs in `scene.ts`. Check the shadows against the geometry.
+9. If you move the floor lamp, set its light position in Three.js coordinates.
+
 ## Keep the gallery responsive
 
 - Load the 3D room only on the photography route.
@@ -311,7 +360,7 @@ The focus camera can pass above a seat.
 - Release textures, materials, geometry, and event listeners when the visitor leaves.
 - Keep the reduced motion option and the 2D index operational.
 
-The initial transfer for this release was approximately 2.85 MB of gallery assets.
+The initial transfer for this release was approximately 2.35 MB of gallery assets.
 This measurement excludes the website scripts and the full-size viewer images.
 Use the Network panel with an empty cache to compare a new release.
 
@@ -336,14 +385,14 @@ Check that the build produces `out/photography/index.html`.
 
 - [ ] Open the gallery from both links on the home page.
 - [ ] Test a desktop window and a phone in both orientations.
-- [ ] Check all 45 initial prints. Compare each print with the source image.
+- [ ] Check all 95 initial prints. Compare each print with the source image.
 - [ ] Check each image edge, film border, thumbnail, frame, and close view.
 - [ ] Check for duplicate subjects and overlapping frames.
-- [ ] Test the three discoveries. Check for 48 distinct entries after discovery.
+- [ ] Test the three discoveries. Check for 98 distinct entries after discovery.
 - [ ] Test walking, dragging, keyboard movement, and selection from both sides of a divider.
 - [ ] Test the arrows, swipe, zoom, close button, and return to the entrance.
 - [ ] Test reduced motion. Check that the camera moves directly to the selected print.
-- [ ] Test without WebGL2. Check that the index shows all 48 photographs.
+- [ ] Test without WebGL2. Check that the index shows all 98 photographs.
 - [ ] Check the browser console and network requests for errors.
 
 ### Correct a fault

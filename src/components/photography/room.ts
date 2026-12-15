@@ -140,7 +140,7 @@ export async function mountRoom(
     const right = new THREE.Vector3(1, 0, 0).applyQuaternion(a.rotation)
     const yaw = flat ? Math.atan2(-right.z, right.x) : Math.atan2(normal.x, normal.z)
     const pitch = flat ? -Math.PI / 2 : -Math.asin(clamp(normal.y, -1, 1))
-    const padding = a.kind === 'hidden' ? 0.56 : a.featured ? 0.64 : 0.57
+    const padding = a.walnut ? 0.5 : a.kind === 'hidden' ? 0.56 : a.featured ? 0.64 : 0.57
     const d =
       Math.max(h, w / camera.aspect) / (2 * padding * Math.tan((camera.fov * Math.PI) / 360))
     const pos = center

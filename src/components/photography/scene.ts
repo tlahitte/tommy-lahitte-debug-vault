@@ -19,6 +19,7 @@ export function release(scene: THREE.Object3D) {
   })
   materials.forEach((m) => {
     if ('map' in m && m.map instanceof THREE.Texture) textures.add(m.map)
+    if (m instanceof THREE.MeshPhongMaterial && m.emissiveMap) textures.add(m.emissiveMap)
     m.dispose()
   })
   textures.forEach((tex) => {
@@ -28,10 +29,19 @@ export function release(scene: THREE.Object3D) {
   geometries.forEach((g) => g.dispose())
 }
 
-// Load only after entering Photography. The surface lighting is baked by
-// Cycles. The remaining movable props use a single directional fill and sky.
+// Cycles supplies indirect light, the track lights and static shadows.
+// Only the frames, floor finish and furniture respond to these real-time lights.
+function lightRoom(scene: THREE.Scene) {
+  const sky = new THREE.HemisphereLight(0xfffbf7, 0xeadcd0, 2.54)
+  const sun = new THREE.DirectionalLight(0xfff2db, 1.42)
+  sun.position.set(0.39, 1, 0.26) // Match the skylight shadows on the parquet.
+  const lamp = new THREE.PointLight(0xffcb93, 0.49, 2.65, 2)
+  lamp.position.set(-1.728, 1.6, 5.61)
+  scene.add(sky, sun, lamp)
+}
 export async function prepareScene() {
   const scene = new THREE.Scene()
+  lightRoom(scene)
   scene.background = new THREE.Color('#ede9e0')
   const targets: THREE.Mesh[] = []
   const art = layout.locations.map(artwork)
@@ -56,27 +66,42 @@ export async function prepareScene() {
     targets.push(m)
     return m
   }
-  const map = async (url: string) => {
-    const texture = await images.loadAsync(url)
+  const loadTexture = async (url: string) => {
+    // Match the CSS filmstrip request mode so the browser can reuse its atlas.
+    const image = new Image()
+    if (url !== atlasUrl) image.crossOrigin = 'anonymous'
+    image.src = url
+    await image.decode()
+    const texture = new THREE.Texture(image)
+    texture.needsUpdate = true
     texture.colorSpace = THREE.SRGBColorSpace
     texture.anisotropy = 4
-    return new THREE.MeshBasicMaterial({ map: texture })
+    return texture
   }
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(9.6, 12), new THREE.MeshBasicMaterial())
+  // Keep the photographs independent of the room lighting.
+  const map = async (url: string) => new THREE.MeshBasicMaterial({ map: await loadTexture(url) })
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(9.6, 12), new THREE.MeshPhongMaterial())
   floor.rotation.x = -Math.PI / 2
 
   scene.add(floor)
   targets.push(floor)
   const pending: Promise<unknown>[] = [
-    map(root + 'floor.webp?v=2').then((m) => {
+    loadTexture(root + 'floor.webp?v=3').then((texture) => {
       floor.material.dispose()
-      floor.material = m
+      // Use the baked diffuse layer once. Only the sheen changes with the camera.
+      floor.material = new THREE.MeshPhongMaterial({
+        color: 0x000000,
+        emissive: 0xffffff,
+        emissiveMap: texture,
+        specular: 0x292621,
+        shininess: 18,
+      })
     }),
-    loader.loadAsync(root + 'architecture.glb').then((g) => scene.add(g.scene)),
+    loader.loadAsync(root + 'architecture.glb?v=2').then((g) => scene.add(g.scene)),
   ]
   for (let side = 0; side < 4; side++) {
     pending.push(
-      map(root + 'wall.' + side + '.webp?v=2').then((surface) => {
+      map(root + 'wall.' + side + '.webp?v=3').then((surface) => {
         const wall = new THREE.Mesh(new THREE.PlaneGeometry(side % 2 ? 12 : 9.6, 4.25), surface)
         wall.rotation.y = (-side * Math.PI) / 2
         wall.position.y = 2.125
@@ -134,9 +159,6 @@ export async function prepareScene() {
   hit(box, [0, 0.34, 5.64], [2.44, 0.68, 0.52], { area: discoveryIndex('sideboard') })
   hit(box, [-4.18, 0.8, 5.37], [1.17, 0.03, 1.17], { desk: true })
   targets.forEach((t) => t.updateMatrixWorld())
-  const sun = new THREE.DirectionalLight(0xfff5e6, 1.68)
-  sun.position.set(2.2, 6, -1.5)
-  scene.add(sun, new THREE.HemisphereLight(0xfffaf3, 0xe8c5a1, 2.3))
   // Keep at most one high-resolution detail on the GPU. The atlas stays visible while
   // loading, or if the optional higher resolution image is unavailable.
   let detail: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial> | null = null

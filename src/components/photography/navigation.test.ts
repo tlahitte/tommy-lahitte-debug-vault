@@ -33,10 +33,10 @@ it.each([
   }
 })
 it('keeps every frame connected to its original and all discoveries off the main walls', () => {
-  expect(layout.locations).toHaveLength(48)
-  expect(new Set(catalogue.map((p) => p.file)).size).toBe(48)
-  expect(new Set(prints.map((p) => p.id)).size).toBe(48)
-  expect(new Set(prints.map((p) => p.fingerprint)).size).toBe(48)
+  expect(layout.locations).toHaveLength(98)
+  expect(new Set(catalogue.map((p) => p.file)).size).toBe(98)
+  expect(new Set(prints.map((p) => p.id)).size).toBe(98)
+  expect(new Set(prints.map((p) => p.fingerprint)).size).toBe(98)
   for (const place of ['table', 'sideboard', 'bench'] as const)
     expect(discoveryIndex(place)).toBeGreaterThanOrEqual(0)
   expect(new Set(layout.locations.map((a) => a.id))).toEqual(new Set(prints.map((p) => p.id)))
@@ -61,7 +61,7 @@ it('keeps the two suspended prints facing the room', () => {
 
 it('keeps the wall prints facing inward and within their frame depths', () => {
   const mounted = layout.locations.filter((a) => ['wall', 'mosaic', 'diptych'].includes(a.kind))
-  expect(mounted).toHaveLength(33)
+  expect(mounted).toHaveLength(79)
   for (const a of mounted) {
     const n = new Vector3(0, 0, 1).applyQuaternion(new Quaternion().fromArray(a.rotation))
     const axis = Math.abs(n.x) > Math.abs(n.z) ? 'x' : 'z'
@@ -99,4 +99,51 @@ it('samples complete, separate atlas regions with undistorted previews', () => {
       expect(x + w <= l || l + b <= x || y + h <= t || t + d <= y).toBe(true)
     }
   }
+})
+
+it('seats every wall frame on its mounting plane without overlaps', () => {
+  const frames = layout.locations.map(artwork).filter((a) => a.kind !== 'hidden' && !a.suspended)
+  for (const [i, a] of frames.entries()) {
+    const back = a.center.clone().addScaledVector(a.normal, -a.depth)
+    const right = new Vector3(1, 0, 0).applyQuaternion(a.rotation)
+    if (a.kind === 'divider') {
+      const left = back.x < 0
+      const pivot = left
+        ? new Vector3(-3.989735, 0, -0.7460335)
+        : new Vector3(3.994423, 0, 3.153538)
+      const delta = back.sub(pivot)
+      expect(Math.abs(delta.dot(a.normal) - 0.0315)).toBeLessThan(0.0005)
+      expect(Math.abs(right.dot(delta)) + a.outerW / 2).toBeLessThan(0.741)
+      expect(a.center.y + a.outerH / 2).toBeLessThan(2.563)
+      expect(a.center.y - a.outerH / 2).toBeGreaterThan(0.305)
+    } else {
+      const limit = Math.abs(a.normal.x) > 0.99 ? 4.8 : 6
+      expect(Math.abs(back.dot(a.normal) + limit)).toBeLessThan(0.0005)
+      expect(Math.abs(right.dot(a.center)) + a.outerW / 2).toBeLessThan(limit === 6 ? 4.8 : 6)
+      expect(a.center.y + a.outerH / 2).toBeLessThan(4.12)
+      expect(a.center.y - a.outerH / 2).toBeGreaterThan(0.15)
+    }
+    for (const b of frames.slice(0, i)) {
+      if (a.normal.dot(b.normal) < 0.99999) continue
+      const delta = b.center.clone().sub(a.center)
+      if (Math.abs(delta.dot(a.normal)) > 0.12) continue
+      const gap = Math.max(
+        Math.abs(delta.dot(right)) - (a.outerW + b.outerW) / 2,
+        Math.abs(delta.y) - (a.outerH + b.outerH) / 2,
+      )
+      expect(gap, prints[a.index].id + ' / ' + prints[b.index].id).toBeGreaterThan(0.02)
+    }
+  }
+})
+it('keeps the additions on inward-facing walls and divider faces', () => {
+  const additions = layout.locations.slice(48).map(artwork)
+  expect(additions).toHaveLength(50)
+  for (const a of additions) {
+    expect(['mosaic', 'divider']).toContain(a.kind)
+    expect(a.normal.dot(a.center)).toBeLessThan(0)
+  }
+  expect(layout.locations.filter((l) => l.finish === 'walnut-brass').map((l) => l.id)).toEqual([
+    'in-bloom',
+  ])
+  expect(atlasSize).toBeLessThanOrEqual(2048)
 })

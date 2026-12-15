@@ -24,7 +24,8 @@ export function artwork(loc: Location) {
   const flat = normal.y > 0.95
   const suspended = kind === 'suspended'
   const tabletop = kind === 'hidden' && !flat
-  const surround = suspended ? 1 : flat ? 1.13 : kind === 'wall' ? 1.14 : 1.19
+  const walnut = loc.finish === 'walnut-brass'
+  const surround = walnut ? 1.36 : suspended ? 1 : flat ? 1.13 : kind === 'wall' ? 1.14 : 1.19
   const outerW = w * surround,
     outerH = h * surround
   let depth = 0.012
@@ -53,6 +54,7 @@ export function artwork(loc: Location) {
     h,
     outerW,
     outerH,
+    walnut,
     depth,
     index,
     kind,
@@ -81,8 +83,8 @@ export function addFrames(scene: THREE.Scene, art: Artwork[]) {
   const shadow = canvasMap(256, 256)
   const ctx = shadow.ctx
   ctx.shadowColor = 'rgba(35,21,10,0.68)'
-  ctx.shadowBlur = 13
-  ctx.shadowOffsetY = 5
+  ctx.shadowBlur = 11
+  ctx.shadowOffsetY = 7
   ctx.fillStyle = 'rgba(32,20,12,.75)'
   ctx.fillRect(32, 32, 192, 192)
 
@@ -105,11 +107,7 @@ export function addFrames(scene: THREE.Scene, art: Artwork[]) {
       position(g)
       const color = new THREE.Color(hex)
       const rgb = []
-      const normals = g.attributes.normal
-      for (let i = 0; i < normals.count; i++) {
-        const light = 0.82 + 0.18 * Math.abs(normals.getZ(i)) + 0.14 * normals.getY(i)
-        rgb.push(color.r * light, color.g * light, color.b * light)
-      }
+      for (let i = 0; i < g.attributes.position.count; i++) rgb.push(color.r, color.g, color.b)
       g.setAttribute('color', new THREE.Float32BufferAttribute(rgb, 3))
       parts.push(g)
     }
@@ -124,17 +122,30 @@ export function addFrames(scene: THREE.Scene, art: Artwork[]) {
       }
       continue
     }
-    const trim = flat ? 0 : Math.min(W, H) * (tabletop ? 0.033 : 0.022)
-    const wood = tabletop ? 0x835335 : 0x231f1b
+    const trim = Math.min(W, H) * (a.walnut ? 0.045 : tabletop ? 0.033 : 0.022)
+    const wood = a.walnut ? 0x39241b : tabletop ? 0x835335 : 0x231f1b
     // Recess the mount behind the print and keep the moulding outside its visible edges.
     block(0, 0, -depth / 2, W, H, depth, flat ? 0xfaf7ed : wood)
     if (!flat) {
-      block(0, 0, 0, W - 2 * trim, H - 2 * trim, 0.001, 0xfffcf3)
-      const lip = Math.min(0.007, trim * 0.4)
-      for (const s of [-1, 1]) {
-        block((s * (W - trim)) / 2, 0, lip / 2, trim, H, lip, wood)
-        block(0, (s * (H - trim)) / 2, lip / 2, W - 2 * trim, trim, lip, wood)
+      const rim = (inset: number, width: number, height: number, color: number) => {
+        const rw = W - 2 * inset,
+          rh = H - 2 * inset
+        for (const side of [-1, 1]) {
+          block((side * (rw - width)) / 2, 0, height / 2, width, rh, height, color)
+          block(0, (side * (rh - width)) / 2, height / 2, rw - 2 * width, width, height, color)
+        }
       }
+      block(0, 0, 0, W - 2 * trim, H - 2 * trim, 0.001, a.walnut ? 0xf4efe4 : 0xfffcf3)
+      if (a.walnut) {
+        // Stepped walnut moulding with a narrow brass fillet inside the rebate.
+        rim(0, trim * 0.14, 0.007, 0x281912)
+        rim(trim * 0.14, trim * 0.12, 0.009, 0x76503a)
+        rim(trim * 0.26, trim * 0.58, 0.009, 0x482d21)
+        rim(trim * 0.84, trim * 0.16, 0.006, 0x211712)
+        rim(trim, trim * 0.19, 0.004, 0xb18b50)
+        rim(trim * 1.19, trim * 0.065, 0.003, 0xe8cc91)
+        rim(trim * 1.255, trim * 0.07, 0.002, 0x79603d)
+      } else rim(0, trim, Math.min(0.007, trim * 0.4), wood)
     }
     if (tabletop) {
       // Fold-out stand, from the rear of the frame down to the support.
@@ -183,7 +194,10 @@ export function addFrames(scene: THREE.Scene, art: Artwork[]) {
     scene.add(new THREE.Mesh(mergeGeometries(geos), material))
     geos.forEach((g) => g.dispose())
   }
-  batch(parts, new THREE.MeshBasicMaterial({ vertexColors: true }))
+  batch(
+    parts,
+    new THREE.MeshPhongMaterial({ vertexColors: true, specular: 0x24211e, shininess: 36 }),
+  )
   batch(labels, new THREE.MeshBasicMaterial({ map: plaque.map }))
   batch(
     shadows,

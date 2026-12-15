@@ -25,7 +25,8 @@ await mkdir(folder, { recursive: true })
 await mkdir(room, { recursive: true })
 const hash = (data) => createHash('sha256').update(data).digest('hex').slice(0, 20)
 const rows = Math.ceil(Math.sqrt(catalogue.length))
-const cell = 288,
+// Fit all tiles in a single texture on devices with a 2048 px limit.
+const cell = Math.min(288, Math.floor(2048 / rows)),
   padding = 4,
   size = rows * cell
 const photos = {},

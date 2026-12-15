@@ -18,6 +18,66 @@
     "alt": "Warm evening light on a man wrapped in an orange scarf"
   },
   {
+    "id": "against-the-blue",
+    "file": "SportmaticF_HP5_04.jpg",
+    "title": "Against the blue",
+    "alt": "A woman in brown trousers stands against a blue shutter"
+  },
+  {
+    "id": "a-bite-to-eat",
+    "file": "SportmaticF_HP5_06.jpg",
+    "title": "A bite to eat",
+    "alt": "A woman holds a snack above an open cardboard box on a city street"
+  },
+  {
+    "id": "in-yellow",
+    "file": "Tommy007.jpg",
+    "title": "In yellow",
+    "alt": "Two people in yellow coats and dark glasses in front of a painted wall"
+  },
+  {
+    "id": "rest-stop",
+    "file": "006-a17f6.jpg",
+    "title": "Rest stop",
+    "alt": "A dog lies in the grass in front of a woman on a bench"
+  },
+  {
+    "id": "the-shallows",
+    "file": "009-9dccb.jpg",
+    "title": "The shallows",
+    "alt": "People wade through clear water below a wooded hillside"
+  },
+  {
+    "id": "on-the-pavement",
+    "file": "000017240003.jpg",
+    "title": "On the pavement",
+    "alt": "A blue and yellow tin on a brick pavement"
+  },
+  {
+    "id": "above-the-harbour",
+    "file": "000000350003.jpg",
+    "title": "Above the harbour",
+    "alt": "A woman in sunglasses at a lookout above the harbour and city towers"
+  },
+  {
+    "id": "storm-over-the-quay",
+    "file": "000000350029.jpg",
+    "title": "Storm over the quay",
+    "alt": "A woman in pink faces the water beneath dark clouds"
+  },
+  {
+    "id": "the-corner-shop",
+    "file": "000000350007.jpg",
+    "title": "The corner shop",
+    "alt": "A red sign above a narrow doorway packed with magazines and toys"
+  },
+  {
+    "id": "yellow-shutters",
+    "file": "000000350016.jpg",
+    "title": "Yellow shutters",
+    "alt": "A passer-by in front of red lettering on a yellow shop shutter"
+  },
+  {
     "id": "looking-up",
     "file": "000000370003.jpg",
     "title": "Looking up",
@@ -30,10 +90,40 @@
     "alt": "A passenger framed by open windows overlooking the harbour"
   },
   {
+    "id": "under-the-canopies",
+    "file": "000000370017.jpg",
+    "title": "Under the canopies",
+    "alt": "Shoppers crowd a narrow market aisle under overlapping awnings"
+  },
+  {
+    "id": "bus-stop",
+    "file": "000000350022.jpg",
+    "title": "Bus stop",
+    "alt": "White road markings lead to a line of taxis in a tilted street view"
+  },
+  {
+    "id": "honeycomb",
+    "file": "000092620027.jpg",
+    "title": "Honeycomb",
+    "alt": "Repeating geometric balconies seen from the foot of a tower"
+  },
+  {
     "id": "three-windows",
     "file": "000000350028.jpg",
     "title": "Three windows",
     "alt": "Three round windows glow on a coffee trailer beneath the trees"
+  },
+  {
+    "id": "above-the-trees",
+    "file": "000092620032.jpg",
+    "title": "Above the trees",
+    "alt": "A brick building and a balcony beneath scattered clouds"
+  },
+  {
+    "id": "between-buildings",
+    "file": "0024-21cd3.jpg",
+    "title": "Between buildings",
+    "alt": "A tree-lined path divides two long residential blocks"
   },
   {
     "id": "under-the-awning",
@@ -48,16 +138,52 @@
     "alt": "A row of red taxis seen between dark railings"
   },
   {
+    "id": "station-red",
+    "file": "0020-2ab5c.jpg",
+    "title": "Station red",
+    "alt": "A red brick Underground station beside a roundel and a pedestrian"
+  },
+  {
+    "id": "before-opening",
+    "file": "SportmaticF_HP5_05.jpg",
+    "title": "Before opening",
+    "alt": "Empty cafe chairs on a sunlit pavement outside a brick building"
+  },
+  {
     "id": "along-the-water",
     "file": "000000360033.jpg",
     "title": "Along the water",
     "alt": "A red taxi against the blue of the sea and distant hills"
   },
   {
+    "id": "after-dark",
+    "file": "000092650003.jpg",
+    "title": "After dark",
+    "alt": "A stone portico lit against a dark evening sky"
+  },
+  {
+    "id": "neon-coffee",
+    "file": "Lucky_Fuji400_04.jpg",
+    "title": "Neon coffee",
+    "alt": "A red and blue coffee sign glows through dark window bars"
+  },
+  {
     "id": "the-crossing",
     "file": "000092650001.jpg",
     "title": "The crossing",
     "alt": "An elevated walkway casts striped shadows between high buildings"
+  },
+  {
+    "id": "soft-ice-cream",
+    "file": "000092620015.jpg",
+    "title": "Soft ice cream",
+    "alt": "A cream ice cream van parked beside a bus stop"
+  },
+  {
+    "id": "the-sunlit-square",
+    "file": "SportmaticF_HP5_02.jpg",
+    "title": "The sunlit square",
+    "alt": "A solitary figure sits by a column in a sunlit courtyard"
   },
   {
     "id": "last-departure",
@@ -70,6 +196,24 @@
     "file": "000092650010.jpg",
     "title": "Closing time",
     "alt": "Warm light spilling from a corner pub at night"
+  },
+  {
+    "id": "the-courtyard",
+    "file": "Lucky_Fuji400_01.jpg",
+    "title": "The courtyard",
+    "alt": "A bicycle and chairs outside a sunlit wooden building"
+  },
+  {
+    "id": "neon-letters",
+    "file": "Lucky_Fuji400_02.jpg",
+    "title": "Neon letters",
+    "alt": "A woman stands beside an illuminated sign in a dark room"
+  },
+  {
+    "id": "a-and-b",
+    "file": "Lucky_Fuji400_03.jpg",
+    "title": "A and B",
+    "alt": "Overhead signs mark two aisles in a brightly lit shop"
   },
   {
     "id": "buanderie",
@@ -90,10 +234,70 @@
     "alt": "A lone figure on a playing field under lights at night"
   },
   {
+    "id": "chrome",
+    "file": "_IRC0005.png",
+    "title": "Chrome",
+    "alt": "A chrome fitting casts a long shadow on a curved surface"
+  },
+  {
+    "id": "passenger",
+    "file": "020_18-5.jpg",
+    "title": "Passenger",
+    "alt": "Light catches a passenger in profile through a car window"
+  },
+  {
+    "id": "co-pilot",
+    "file": "000006350001.jpg",
+    "title": "Co-pilot",
+    "alt": "A white dog looks through the windscreen beside the driver"
+  },
+  {
+    "id": "reflections",
+    "file": "IMG_1076.jpg",
+    "title": "Reflections",
+    "alt": "Green light reflected in the glasses of a man against a dark background"
+  },
+  {
+    "id": "in-the-mirror",
+    "file": "SportmaticF_HP5_01.jpg",
+    "title": "In the mirror",
+    "alt": "A woman raises a hand to her hair in a circular reflection"
+  },
+  {
+    "id": "a-toast",
+    "file": "SportmaticF_HP5_03.jpg",
+    "title": "A toast",
+    "alt": "A smiling woman holds a glass in front of her face"
+  },
+  {
     "id": "the-headland",
     "file": "r1-03849-014a.jpg",
     "title": "The headland",
     "alt": "A person wearing orange looks across a sandy beach towards the cliffs"
+  },
+  {
+    "id": "still-water",
+    "file": "000092620037.jpg",
+    "title": "Still water",
+    "alt": "Boats at a shaded lakeshore looking out towards a wooded hill"
+  },
+  {
+    "id": "the-valley",
+    "file": "000092640021.jpg",
+    "title": "The valley",
+    "alt": "A narrow stream winds between green hills"
+  },
+  {
+    "id": "on-the-ridge",
+    "file": "003-9848d.jpg",
+    "title": "On the ridge",
+    "alt": "Two walkers follow a cliff path above a bay"
+  },
+  {
+    "id": "the-lookout",
+    "file": "005-17457.jpg",
+    "title": "The lookout",
+    "alt": "A little stone structure stands at the end of a rocky headland"
   },
   {
     "id": "chalk-and-grass",
@@ -192,6 +396,24 @@
     "alt": "A long market building with a glass roof and rows of iron columns"
   },
   {
+    "id": "the-swell",
+    "file": "0010-80b4a.jpg",
+    "title": "The swell",
+    "alt": "Parallel lines of surf reach the base of a dark cliff"
+  },
+  {
+    "id": "rock-pool",
+    "file": "004-3e5d7.jpg",
+    "title": "Rock pool",
+    "alt": "A pool between dark rocks at the foot of a breaking wave"
+  },
+  {
+    "id": "sea-foam",
+    "file": "009-3be04.jpg",
+    "title": "Sea foam",
+    "alt": "Turquoise water breaks around dark rocks below a sunlit cliff"
+  },
+  {
     "id": "balcony",
     "file": "Paris_March2026-2.jpg",
     "title": "Balcony",
@@ -204,6 +426,24 @@
     "alt": "A man reading in a doorway framed by blocks of pale stone"
   },
   {
+    "id": "through-the-branches",
+    "file": "0035-f1cb3.jpg",
+    "title": "Through the branches",
+    "alt": "The roof of a house rises above a dark hedge"
+  },
+  {
+    "id": "low-tide",
+    "file": "SportmaticF_HP5_07.jpg",
+    "title": "Low tide",
+    "alt": "A dark rock arches over the wet sand along a pale shoreline"
+  },
+  {
+    "id": "double-lines",
+    "file": "0036-13538.jpg",
+    "title": "Double lines",
+    "alt": "Painted lines curve past pale buildings on a quiet street"
+  },
+  {
     "id": "the-arcade",
     "file": "0035-01283.jpg",
     "title": "The arcade",
@@ -214,6 +454,18 @@
     "file": "0025-0d1b5.jpg",
     "title": "The atrium",
     "alt": "A small figure crossing a bright patch of light in a vast atrium"
+  },
+  {
+    "id": "two-windows",
+    "file": "000001040013.jpg",
+    "title": "Two windows",
+    "alt": "A dog looks out of a window on a red and white brick terrace"
+  },
+  {
+    "id": "sunday-morning",
+    "file": "0017-03510.jpg",
+    "title": "Sunday morning",
+    "alt": "A person stands in the doorway beside an open garage"
   },
   {
     "id": "three-lights",
@@ -240,10 +492,58 @@
     "alt": "A row of people seated outside a café under a leafy tree"
   },
   {
+    "id": "crossing-the-light",
+    "file": "0017-8f22b.jpg",
+    "title": "Crossing the light",
+    "alt": "Two pedestrians cross a bright patch on a city street"
+  },
+  {
+    "id": "at-the-pub",
+    "file": "000006350004.jpg",
+    "title": "At the pub",
+    "alt": "Friends gather round a small table outside a pub"
+  },
+  {
     "id": "the-busker",
     "file": "0024-09cc7.jpg",
     "title": "The busker",
     "alt": "A seated musician playing beside an open guitar case"
+  },
+  {
+    "id": "market-day",
+    "file": "Paris_March2026-12.jpg",
+    "title": "Market day",
+    "alt": "A trader works behind a striped stall as a shopper passes"
+  },
+  {
+    "id": "the-florist",
+    "file": "MamiyaBW_Roll-22.jpg",
+    "title": "The florist",
+    "alt": "A man selects flowers at a crowded market stall"
+  },
+  {
+    "id": "a-quiet-moment",
+    "file": "Paris_March2026-16.jpg",
+    "title": "A quiet moment",
+    "alt": "A woman leans over a companion resting with eyes closed"
+  },
+  {
+    "id": "garden-chairs",
+    "file": "MamiyaBW_Roll-1.jpg",
+    "title": "Garden chairs",
+    "alt": "Two people sit beneath bare branches in a garden"
+  },
+  {
+    "id": "under-the-tree",
+    "file": "MamiyaBW_Roll-4.jpg",
+    "title": "Under the tree",
+    "alt": "A headstone beneath the spreading branches of a large tree"
+  },
+  {
+    "id": "the-reader",
+    "file": "009-3cd4c.jpg",
+    "title": "The reader",
+    "alt": "A seated figure beneath a tree and slanted columns"
   },
   {
     "id": "coffee-for-one",
