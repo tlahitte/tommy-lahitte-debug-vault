@@ -42,6 +42,12 @@ npx serve out        # Preview static build locally
 
 ## Content
 
+### Photography gallery
+
+[Open Still Hours](https://tommylahitte.com/photography/) · [Read the gallery guide](src/components/photography/README.md)
+
+Use the guide to run the gallery, replace photographs, change the room, and test a release.
+
 ### Unreal Tips
 
 1. Create `src/content/tips/<category>-<slug>.ts` exporting a `Tip` object
