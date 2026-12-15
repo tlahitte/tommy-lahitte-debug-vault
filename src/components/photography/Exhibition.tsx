@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { prints, details } from './prints'
 import type { mountRoom } from './room'
 import './exhibition.css'
@@ -12,7 +12,6 @@ const icons = {
   index: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
   full: 'M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6',
   shrink: 'M9 3v6H3 M15 3v6h6 M15 21v-6h6 M9 21v-6H3',
-  home: 'M3 10 12 3l9 7M5 9v12h14V9M10 21v-7h4v7',
   left: 'M20 12H4m7-7-7 7 7 7',
   right: 'M4 12h16m-7-7 7 7-7 7',
   close: 'M5 5l14 14M5 19 19 5',
@@ -38,7 +37,7 @@ function Icon({ name }: { name: keyof typeof icons }) {
   )
 }
 
-export default function Exhibition({ standalone = false }: { standalone?: boolean }) {
+export default function Exhibition() {
   const [index, setIndex] = useState(false)
   const [failed, setFailed] = useState(false)
   const [ready, setReady] = useState(false)
@@ -76,7 +75,6 @@ export default function Exhibition({ standalone = false }: { standalone?: boolea
     close()
   }
   const [full, setFull] = useState(false)
-  const [canFull, setCanFull] = useState(false)
   const [zoom, setZoom] = useState(false)
   const host = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -89,12 +87,11 @@ export default function Exhibition({ standalone = false }: { standalone?: boolea
     const selected = strip.querySelector<HTMLButtonElement>('button[aria-pressed="true"]')
     if (selected)
       strip.scrollLeft = selected.offsetLeft - (strip.clientWidth - selected.offsetWidth) / 2
-  }, [active, index])
+  }, [active, index, full])
   const touch = useRef<[number, number] | null>(null)
   const photo = active === null ? null : prints[active]
   useEffect(() => {
-    const update = () => setFull(!!document.fullscreenElement)
-    setCanFull(!!document.fullscreenEnabled)
+    const update = () => setFull(document.fullscreenElement === host.current)
     document.addEventListener('fullscreenchange', update)
     let live = true
     function fallback() {
@@ -151,7 +148,31 @@ export default function Exhibition({ standalone = false }: { standalone?: boolea
       pos < 0 ? (step > 0 ? 0 : visible.length - 1) : (pos + step + visible.length) % visible.length
     choose(visible[nextIndex].index)
   }
+  // Fullscreen removes the room from the page flow and can shorten the document.
+  const returnPosition = useRef<{ top: number; index: boolean } | null>(null)
+  useLayoutEffect(() => {
+    const previous = returnPosition.current
+    if (full || !previous) return
+    returnPosition.current = null
+    if (previous.index === index) window.scrollTo({ top: previous.top, behavior: 'instant' })
+    else host.current?.scrollIntoView({ block: 'start', behavior: 'instant' })
+  }, [full, index])
+  async function toggleFullscreen() {
+    if (!full) returnPosition.current = { top: window.scrollY, index }
+    if (document.fullscreenElement) {
+      await document.exitFullscreen()
+    } else if (full) {
+      setFull(false)
+    } else if (document.fullscreenEnabled && host.current) {
+      await host.current.requestFullscreen().catch(() => setFull(true))
+    } else {
+      // Some mobile browsers only support native fullscreen for video.
+      setFull(true)
+    }
+  }
   function switchMode(toIndex: boolean) {
+    if (toIndex === index) return
+    if (!full) host.current?.scrollIntoView({ block: 'start', behavior: 'instant' })
     room.current?.cancel()
     setIndex(toIndex)
     if (!toIndex) room.current?.focus(active, true)
@@ -163,6 +184,10 @@ export default function Exhibition({ standalone = false }: { standalone?: boolea
   useEffect(() => {
     const keyboard = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey || modal === 'help' || modal === 'clues') return
+      if (e.key === 'Escape' && !modal && full) {
+        if (!document.fullscreenElement) setFull(false)
+        return
+      }
       if (e.key === 'Escape' && !modal && !index) {
         choose(null)
         return
@@ -193,45 +218,28 @@ export default function Exhibition({ standalone = false }: { standalone?: boolea
     )
   }
   return (
-    <div className="sh-gallery" ref={host}>
-      <header className="sh-top">
-        <a
-          className="sh-name"
-          href={standalone ? 'https://tommylahitte.com/' : '/'}
-          aria-label="Tommy Lahitte home"
-        >
-          <svg width="32" height="29" viewBox="0 0 32 29" fill="currentColor" aria-hidden="true">
-            <path d="M1 3 7 1v25l-6 2zm9 0 8-2v25l-8 2zm11 0 10-2v25l-10 2z" />
-          </svg>
-          Tommy Lahitte
-        </a>
-        <span className="sh-small">Photography</span>
-        <nav aria-label="Exhibition views">
-          {!failed && (
-            <button aria-pressed={!index} onClick={() => switchMode(false)}>
-              <Icon name="room" />
-              Gallery
-            </button>
-          )}
-          <button aria-pressed={index} onClick={() => switchMode(true)}>
-            <Icon name="index" />
-            Index
-          </button>
-        </nav>
-        {canFull && (
-          <button
-            className="sh-fs"
-            title={full ? 'Exit full screen' : 'Full screen'}
-            aria-label={full ? 'Exit full screen' : 'Full screen'}
-            onClick={() => {
-              if (document.fullscreenElement) void document.exitFullscreen()
-              else void host.current?.requestFullscreen()
-            }}
-          >
-            <Icon name={full ? 'shrink' : 'full'} />
+    <div className="sh-gallery" data-full={full} data-index={index} ref={host}>
+      <div className="sh-toolbar" role="group" aria-label="Exhibition views">
+        {!failed && (
+          <button aria-pressed={!index} onClick={() => switchMode(false)}>
+            <Icon name="room" />
+            Gallery
           </button>
         )}
-      </header>
+        <button aria-pressed={index} onClick={() => switchMode(true)}>
+          <Icon name="index" />
+          Index
+        </button>
+        <button
+          className="sh-fs"
+          title={full ? 'Exit full screen' : 'Full screen'}
+          aria-label={full ? 'Exit full screen' : 'Full screen'}
+          onClick={toggleFullscreen}
+        >
+          <Icon name={full ? 'shrink' : 'full'} />
+          <span>{full ? 'Exit full screen' : 'Full screen'}</span>
+        </button>
+      </div>
       <section className="sh-stage" aria-label="Still Hours">
         <canvas
           ref={canvas}
@@ -247,7 +255,7 @@ export default function Exhibition({ standalone = false }: { standalone?: boolea
         )}
         {index && (
           <div className="sh-index">
-            <h1>Still Hours</h1>
+            <h2>Still Hours</h2>
             <p>
               {failed || visible.length === prints.length
                 ? prints.length + ' photographs'
@@ -298,7 +306,7 @@ export default function Exhibition({ standalone = false }: { standalone?: boolea
       {!index && (
         <div className="sh-bottom">
           <div className="sh-caption" aria-live="polite">
-            <h1>{photo?.title || (inspected ? details[inspected].name : 'Still Hours')}</h1>
+            <h2>{photo?.title || (inspected ? details[inspected].name : 'Still Hours')}</h2>
             {photo ? (
               <span>
                 {photo.detail
@@ -345,7 +353,7 @@ export default function Exhibition({ standalone = false }: { standalone?: boolea
                 <span>Room view</span>
               </button>
             ) : (
-              <span>Drag to look · Tap to move</span>
+              <span>Drag to look around</span>
             )}
             <button
               aria-label="How to explore"
@@ -404,7 +412,10 @@ export default function Exhibition({ standalone = false }: { standalone?: boolea
         ) : modal === 'help' ? (
           <article>
             <h2>How to explore</h2>
-            <p>Drag to look around. Tap the floor to walk there, or use W, A, S and D.</p>
+            <p>
+              Drag to look around. On a phone, use full screen to look up or down. Tap the floor to
+              walk there, or use W, A, S and D.
+            </p>
             <p>
               Tap a frame or hanging print to approach it. Tap again to see the full photograph.
             </p>

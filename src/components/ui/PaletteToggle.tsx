@@ -147,7 +147,7 @@ export default function PaletteToggle() {
   }, [open])
 
   return (
-    <div ref={panelRef} className="fixed bottom-6 right-6 z-50">
+    <div ref={panelRef} className="site-palette fixed bottom-6 right-6 z-50">
       <AnimatePresence>
         {open && (
           <motion.div

@@ -47,7 +47,8 @@ You need Blender only to change the source scene.
 | Task | Action |
 | --- | --- |
 | Enter from the home page | Select **Photography**. Alternatively, open **Film Photography** and select **Enter the gallery**. |
-| Turn | Drag the room view. |
+| Enlarge the room | Select **Full screen**. Select **Exit full screen** to return to the page. |
+| Turn | Drag the room view. On a phone, swipe left or right. Use full screen to tilt the camera up or down. |
 | Walk | Select a clear point on the floor. On a keyboard, use W, A, S, and D. |
 | Approach a print | Select its frame, hanging print, or thumbnail. |
 | Open the viewer | Select the same print again. Alternatively, select **View print**. |
@@ -77,10 +78,23 @@ If WebGL2 fails, the index gives access to all 98 photographs.
 | Change walking limits or routes | [navigation.ts](navigation.ts) |
 | Change the viewer, index, help, or saved discoveries | [Exhibition.tsx](Exhibition.tsx) |
 | Change the screen layout | [exhibition.css](exhibition.css) |
-| Change the page title, description, or canonical URL | [page.tsx](../../app/photography/page.tsx) |
+| Change the banner image, page title, description, or canonical URL | [page.tsx](../../app/photography/page.tsx) |
 | Change the entry links | [Header.tsx](../layout/Header.tsx) and [DisciplinesSection.tsx](../home/DisciplinesSection.tsx) |
 | Change the site map entry | [sitemap.ts](../../app/sitemap.ts) |
 | Check geometry and navigation | [navigation.test.ts](navigation.test.ts) |
+
+## Keep the site layout
+
+Use the header, footer, Denim font, and palette from the site layout.
+Use [PageBanner](../ui/PageBanner.tsx) for the page heading.
+Keep the gallery controls below the banner.
+Keep the page scroll available until the visitor opens a dialog or selects full screen.
+
+To change the banner, set the cover ID in [page.tsx](../../app/photography/page.tsx).
+Select a public print from the catalogue. The current cover is *In bloom*.
+Use the two generated image URLs for the responsive banner.
+Check the banner crop on a phone and a desktop.
+Keep the complete photograph in the room, index, and viewer.
 
 ## Change the photographs
 
@@ -354,13 +368,14 @@ To reproduce the current light in Blender, use a temporary copy of the scene.
 - Load the entrance view before the separate furniture models.
 - Reuse geometry for repeated models. Group the frame parts for rendering.
 - Use the atlas for distant small prints. Load one sharper detail at a time.
-- Load the 2048-pixel image when the visitor opens the viewer.
+- Load each 2048-pixel image when the visitor opens the viewer. The banner can also use this size.
 - Keep the 2.4-million-pixel limit for the drawing buffer.
 - Request a new frame after a change. Stop rendering when the scene is idle.
 - Release textures, materials, geometry, and event listeners when the visitor leaves.
 - Keep the reduced motion option and the 2D index operational.
 
-The initial transfer for this release was approximately 2.35 MB of gallery assets.
+The room uses approximately 2.35 MB of assets at startup.
+The banner adds up to 98 kB.
 This measurement excludes the website scripts and the full-size viewer images.
 Use the Network panel with an empty cache to compare a new release.
 
@@ -371,7 +386,7 @@ Run these checks from the repository root.
 ```sh
 pnpm exec vitest run src/components/photography
 pnpm exec tsc --noEmit
-pnpm exec eslint src/components/photography src/app/photography src/scripts/prepare-exhibition.mjs
+pnpm exec eslint src/components/photography src/app/photography src/components/ui/PageBanner.tsx src/scripts/prepare-exhibition.mjs
 git diff --check
 pnpm run build
 ```
@@ -384,6 +399,9 @@ Check that the build produces `out/photography/index.html`.
 ### Check the result in a browser
 
 - [ ] Open the gallery from both links on the home page.
+- [ ] Check the shared header, banner, and footer. Change the palette.
+- [ ] Switch between Gallery and Index. Enter and exit full screen.
+- [ ] Scroll the page with a vertical swipe on the room.
 - [ ] Test a desktop window and a phone in both orientations.
 - [ ] Check all 95 initial prints. Compare each print with the source image.
 - [ ] Check each image edge, film border, thumbnail, frame, and close view.
