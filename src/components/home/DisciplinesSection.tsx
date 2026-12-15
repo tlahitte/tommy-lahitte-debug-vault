@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { useHydrated } from '@/hooks/useHydrated'
@@ -61,28 +62,27 @@ function DisciplineCard({ d, index, open, onToggle }: { d: typeof disciplines[0]
   const hydrated = useHydrated()
   return (
     <motion.div
-      className="rounded-xl bg-surface-raised cursor-pointer select-none"
+      className="rounded-xl bg-surface-raised"
       initial={hydrated ? { opacity: 0, y: 16 } : false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: index * 0.05 }}
       whileHover={{ scale: 1.015, y: -2 }}
-      onClick={onToggle}
     >
       {/* Compact header — always visible */}
-      <div className="flex items-center gap-4 p-5">
+      <button type="button" aria-expanded={open} onClick={onToggle} className="flex w-full text-left items-center gap-4 p-5">
         <span
           className="text-3xl font-bold leading-none shrink-0 select-none font-display w-10"
           style={{ color: d.accent, opacity: 0.25 }}
         >
           {d.number}
         </span>
-        <div className="flex-1 min-w-0">
-          <h3 className="text-base font-bold text-text-primary font-display">{d.title}</h3>
-          <p className="text-[11px] font-medium text-text-muted uppercase tracking-wide">{d.subtitle}</p>
-        </div>
+        <span className="flex-1 min-w-0">
+          <span className="block text-base font-bold text-text-primary font-display">{d.title}</span>
+          <span className="block text-[11px] font-medium text-text-muted uppercase tracking-wide">{d.subtitle}</span>
+        </span>
         {/* Accent dot */}
-        <motion.div
+        <motion.span
           className="w-2 h-2 rounded-full shrink-0"
           style={{ backgroundColor: d.accent }}
           animate={{ opacity: open ? 1 : 0.3 }}
@@ -104,7 +104,7 @@ function DisciplineCard({ d, index, open, onToggle }: { d: typeof disciplines[0]
         >
           <path d="M6 9l6 6 6-6" />
         </motion.svg>
-      </div>
+      </button>
 
       {/* Expandable body */}
       <AnimatePresence initial={false}>
@@ -118,6 +118,11 @@ function DisciplineCard({ d, index, open, onToggle }: { d: typeof disciplines[0]
           >
             <div className="px-5 pb-5">
               <p className="text-sm text-text-muted leading-relaxed mb-4">{d.description}</p>
+              {d.id === 'photography' && (
+                <Link href="/photography/" className="mb-4 inline-flex items-center gap-3 text-sm font-semibold text-accent hover:underline">
+                  Enter the gallery <span aria-hidden="true">→</span>
+                </Link>
+              )}
               <div className="flex flex-wrap gap-1.5">
                 {d.tags.map((tag) => (
                   <span

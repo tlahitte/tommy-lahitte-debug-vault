@@ -1,0 +1,294 @@
+{
+  "size": 2016,
+  "revision": "e86c6d63df41ef10c546",
+  "photos": {
+    "a-shaft-of-light": {
+      "width": 2075,
+      "height": 3130,
+      "fingerprint": "7e3feaf446cbc4c95762",
+      "rect": [4, 4, 185, 280]
+    },
+    "across-the-harbour": {
+      "width": 6774,
+      "height": 4492,
+      "fingerprint": "a8a5b1967e5976a8e2a9",
+      "rect": [292, 4, 280, 186]
+    },
+    "the-orange-scarf": {
+      "width": 2048,
+      "height": 2510,
+      "fingerprint": "170ef429674fcfe282d8",
+      "rect": [580, 4, 229, 280]
+    },
+    "looking-up": {
+      "width": 4492,
+      "height": 6774,
+      "fingerprint": "1b9852db81968fe6b507",
+      "rect": [868, 4, 186, 280]
+    },
+    "window-seat": {
+      "width": 6774,
+      "height": 4492,
+      "fingerprint": "cecefa242bdcc08379eb",
+      "rect": [1156, 4, 280, 186]
+    },
+    "three-windows": {
+      "width": 6774,
+      "height": 4492,
+      "fingerprint": "35c80b24d67406c3ef54",
+      "rect": [1444, 4, 280, 186]
+    },
+    "under-the-awning": {
+      "width": 6774,
+      "height": 4492,
+      "fingerprint": "db7376e73de290438f19",
+      "rect": [1732, 4, 280, 186]
+    },
+    "taxi-rank": {
+      "width": 6774,
+      "height": 4492,
+      "fingerprint": "14e523b8d274b129bd1f",
+      "rect": [4, 292, 280, 186]
+    },
+    "along-the-water": {
+      "width": 6774,
+      "height": 4492,
+      "fingerprint": "bc842f620f54837748f7",
+      "rect": [292, 292, 280, 186]
+    },
+    "the-crossing": {
+      "width": 2514,
+      "height": 3149,
+      "fingerprint": "4db4f12341ca38a36ffa",
+      "rect": [580, 292, 224, 280]
+    },
+    "last-departure": {
+      "width": 6774,
+      "height": 4492,
+      "fingerprint": "dcc5e02100524a23ec5b",
+      "rect": [868, 292, 280, 186]
+    },
+    "closing-time": {
+      "width": 3149,
+      "height": 2514,
+      "fingerprint": "bf23bdf985e199fcee6a",
+      "rect": [1156, 292, 280, 224]
+    },
+    "buanderie": {
+      "width": 3024,
+      "height": 2005,
+      "fingerprint": "3e5967be36851ee2ee4f",
+      "rect": [1444, 292, 280, 185]
+    },
+    "in-transit": {
+      "width": 2624,
+      "height": 3396,
+      "fingerprint": "7b9d6df4d7bdd29605fa",
+      "rect": [1732, 292, 217, 280]
+    },
+    "floodlights": {
+      "width": 3396,
+      "height": 2624,
+      "fingerprint": "fc6ecb51a5ef77362352",
+      "rect": [4, 580, 280, 217]
+    },
+    "the-headland": {
+      "width": 3637,
+      "height": 2433,
+      "fingerprint": "9026053fb9025004431a",
+      "rect": [292, 580, 280, 187]
+    },
+    "chalk-and-grass": {
+      "width": 2510,
+      "height": 2048,
+      "fingerprint": "c4f386d8c0697a2b55ef",
+      "rect": [580, 580, 280, 229]
+    },
+    "out-to-sea": {
+      "width": 2510,
+      "height": 2048,
+      "fingerprint": "de7b36f02bf8f89241f7",
+      "rect": [868, 580, 280, 229]
+    },
+    "cotton-grass": {
+      "width": 3130,
+      "height": 2075,
+      "fingerprint": "146efd0a1466000ebd97",
+      "rect": [1156, 580, 280, 185]
+    },
+    "the-descent": {
+      "width": 2048,
+      "height": 2510,
+      "fingerprint": "7332c0d461604f8e84ac",
+      "rect": [1444, 580, 229, 280]
+    },
+    "in-bloom": {
+      "width": 3932,
+      "height": 3146,
+      "fingerprint": "ded4e657368cdaa9ce97",
+      "rect": [1732, 580, 280, 224]
+    },
+    "at-anchor": {
+      "width": 3130,
+      "height": 2075,
+      "fingerprint": "ec0fad6cba7f64a201b1",
+      "rect": [4, 868, 280, 185]
+    },
+    "undertow": {
+      "width": 2048,
+      "height": 2510,
+      "fingerprint": "ac5d7fe19262930c031d",
+      "rect": [292, 868, 229, 280]
+    },
+    "the-platform": {
+      "width": 3092,
+      "height": 2050,
+      "fingerprint": "f68f776f96d2c4869ff3",
+      "rect": [580, 868, 280, 186]
+    },
+    "blue-hour": {
+      "width": 2048,
+      "height": 2510,
+      "fingerprint": "3689866d9dda3d9a11a4",
+      "rect": [868, 868, 229, 280]
+    },
+    "the-sea-wall": {
+      "width": 2510,
+      "height": 2048,
+      "fingerprint": "cb440da98b020779f471",
+      "rect": [1156, 868, 280, 229]
+    },
+    "side-by-side": {
+      "width": 2048,
+      "height": 2510,
+      "fingerprint": "ac70315f3197dbca9a96",
+      "rect": [1444, 868, 229, 280]
+    },
+    "among-the-pines": {
+      "width": 3130,
+      "height": 2075,
+      "fingerprint": "f7720ec69498a2702b72",
+      "rect": [1732, 868, 280, 185]
+    },
+    "petals": {
+      "width": 3883,
+      "height": 3106,
+      "fingerprint": "12f8b8ac9961263cf3a8",
+      "rect": [4, 1156, 280, 224]
+    },
+    "the-path": {
+      "width": 2048,
+      "height": 2510,
+      "fingerprint": "2682c7fd423f4279b291",
+      "rect": [292, 1156, 229, 280]
+    },
+    "the-ruins": {
+      "width": 2510,
+      "height": 2048,
+      "fingerprint": "3cf87b25960d69dec334",
+      "rect": [580, 1156, 280, 229]
+    },
+    "the-market-hall": {
+      "width": 3130,
+      "height": 2075,
+      "fingerprint": "4283a12ba4a057638fb9",
+      "rect": [868, 1156, 280, 185]
+    },
+    "balcony": {
+      "width": 4462,
+      "height": 3448,
+      "fingerprint": "6dd8a33570fe73ffc3bc",
+      "rect": [1156, 1156, 280, 217]
+    },
+    "the-doorway": {
+      "width": 2624,
+      "height": 3396,
+      "fingerprint": "fa6a5437fea30ee84171",
+      "rect": [1444, 1156, 217, 280]
+    },
+    "the-arcade": {
+      "width": 2075,
+      "height": 3130,
+      "fingerprint": "1e4c090e17eab0a89e1d",
+      "rect": [1732, 1156, 185, 280]
+    },
+    "the-atrium": {
+      "width": 2075,
+      "height": 3130,
+      "fingerprint": "04e6c139c8e86ced7c9e",
+      "rect": [4, 1444, 185, 280]
+    },
+    "three-lights": {
+      "width": 3130,
+      "height": 2075,
+      "fingerprint": "c6688a4e10e07d0f2966",
+      "rect": [292, 1444, 280, 185]
+    },
+    "passing-train": {
+      "width": 3089,
+      "height": 2048,
+      "fingerprint": "dc4b880c5589cb968f3e",
+      "rect": [580, 1444, 280, 186]
+    },
+    "digging-for-records": {
+      "width": 3130,
+      "height": 2075,
+      "fingerprint": "d954d488adcc4409dce2",
+      "rect": [868, 1444, 280, 185]
+    },
+    "pavement-tables": {
+      "width": 3130,
+      "height": 2075,
+      "fingerprint": "c3fada1d70d11caca72a",
+      "rect": [1156, 1444, 280, 185]
+    },
+    "the-busker": {
+      "width": 2075,
+      "height": 3130,
+      "fingerprint": "3bc03a3f0d38c37f47c1",
+      "rect": [1444, 1444, 185, 280]
+    },
+    "coffee-for-one": {
+      "width": 3130,
+      "height": 2075,
+      "fingerprint": "5dbe6fa5534fec7a0089",
+      "rect": [1732, 1444, 280, 185]
+    },
+    "an-embrace": {
+      "width": 3448,
+      "height": 4462,
+      "fingerprint": "20cbb9e445c65bc0a2e3",
+      "rect": [4, 1732, 217, 280]
+    },
+    "through-the-glass": {
+      "width": 2624,
+      "height": 3396,
+      "fingerprint": "7487fcc5d80268e3ce2f",
+      "rect": [292, 1732, 217, 280]
+    },
+    "the-bookshop": {
+      "width": 3130,
+      "height": 2075,
+      "fingerprint": "fa00062a0931af153031",
+      "rect": [580, 1732, 280, 185]
+    },
+    "a-patch-of-sky": {
+      "width": 2048,
+      "height": 2510,
+      "fingerprint": "c07160b3f4d9fa513630",
+      "rect": [868, 1732, 229, 280]
+    },
+    "street-corner": {
+      "width": 2048,
+      "height": 2510,
+      "fingerprint": "08808d6b75310b60dff8",
+      "rect": [1156, 1732, 229, 280]
+    },
+    "brixton-steps": {
+      "width": 6978,
+      "height": 8230,
+      "fingerprint": "fb62529767e1bc577313",
+      "rect": [1444, 1732, 238, 280]
+    }
+  }
+}

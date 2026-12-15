@@ -1,0 +1,598 @@
+body:has(.sh-gallery) {
+  overflow: hidden;
+}
+body:has(.sh-gallery)
+  :is(header:not(.sh-top), footer, div:has(> button[aria-label='Toggle color palette'])) {
+  display: none;
+}
+.sh-gallery {
+  --paper: #faf9f6;
+  --ink: #23231f;
+  --quiet: #69685f;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    400 15px/1.35 var(--font-denim, Arial),
+    sans-serif;
+  letter-spacing: -0.01em;
+}
+.sh-gallery * {
+  box-sizing: border-box;
+}
+.sh-gallery :is(h1, h2, p) {
+  margin: 0;
+}
+.sh-gallery :is(h1, h2) {
+  font:
+    400 29px/1.15 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+}
+.sh-gallery button,
+.sh-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+  font: inherit;
+  border: none;
+  color: inherit;
+  background: none;
+  text-decoration: none;
+  padding: 0;
+  touch-action: manipulation;
+}
+.sh-gallery button:hover {
+  color: #75603c;
+}
+.sh-gallery :focus-visible {
+  outline: 2px solid #9e6326;
+  outline-offset: 2px;
+}
+.sh-top,
+.sh-bottom {
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(18px, 3.15vw, 78px);
+  flex: none;
+}
+.sh-top {
+  height: 76px;
+}
+.sh-gallery .sh-name {
+  gap: 13px;
+  font-size: 21px;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+}
+.sh-name svg {
+  width: 28px;
+}
+.sh-small {
+  border-left: 1px solid #cccac3;
+  padding-left: 22px;
+  margin-left: 22px;
+  color: var(--quiet);
+  font-size: 15px;
+}
+.sh-top nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+.sh-top nav button {
+  font-size: 15px;
+  padding: 10px 15px;
+  border-radius: 24px;
+}
+.sh-top nav button[aria-pressed='true'] {
+  background: #262620;
+  color: white;
+}
+.sh-top nav svg {
+  width: 17px;
+}
+.sh-gallery .sh-fs {
+  width: 42px;
+  height: 42px;
+  margin-left: 20px;
+}
+.sh-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #e0dcd2;
+}
+.sh-stage canvas {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  display: block;
+}
+.sh-gallery [hidden] {
+  display: none;
+}
+.sh-arrival {
+  position: absolute;
+  inset: 0;
+  background: #ddd8cd url('/images/photography/room/entry.webp') center / cover no-repeat;
+}
+@media (orientation: portrait) {
+  .sh-arrival {
+    background-image: url('/images/photography/room/entry-portrait.webp');
+  }
+}
+.sh-loading,
+.sh-gallery .sh-view {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 32px;
+  background: var(--paper);
+  font-size: 15px;
+  padding: 12px 21px;
+  box-shadow: 0 2px 11px #362c2321;
+}
+.sh-bottom {
+  height: 110px;
+  justify-content: space-between;
+}
+.sh-caption,
+.sh-tools {
+  flex: 1;
+  min-width: 0;
+}
+.sh-caption span,
+.sh-controls span {
+  display: block;
+  color: var(--quiet);
+  font-size: 14px;
+  margin-top: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.sh-tools,
+.sh-sequence,
+.sh-strip,
+.sh-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sh-tools {
+  justify-content: flex-end;
+  color: var(--quiet);
+  font-size: 14px;
+  gap: 14px;
+}
+.sh-tools button {
+  min-width: 34px;
+  min-height: 44px;
+}
+.sh-tools svg {
+  width: 21px;
+  height: 21px;
+}
+.sh-sequence {
+  gap: 18px;
+}
+.sh-gallery .sh-arrow,
+.sh-gallery .sh-close {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #d5d3ca;
+  border-radius: 50%;
+}
+.sh-gallery :is(.sh-arrow, .sh-close):hover {
+  background: #efede5;
+  color: var(--ink);
+}
+.sh-strip {
+  position: relative;
+  justify-content: flex-start;
+  max-width: 36vw;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 6px 4px;
+  scrollbar-width: none;
+  gap: 5px;
+}
+.sh-strip::-webkit-scrollbar {
+  display: none;
+}
+.sh-strip button {
+  flex: none;
+  overflow: hidden;
+  width: auto;
+  height: clamp(43px, 3.8vw, 72px);
+  opacity: 0.84;
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+.sh-strip button:hover {
+  opacity: 1;
+  transform: translateY(-3px);
+}
+.sh-strip button[aria-pressed='true'] {
+  outline: 1.5px solid;
+  outline-offset: 2px;
+  opacity: 1;
+}
+.sh-strip button > span {
+  display: block;
+  width: auto;
+  height: 100%;
+  background-repeat: no-repeat;
+}
+.sh-index {
+  height: 100%;
+  overflow: auto;
+  background: var(--paper);
+  padding: 5vh 5vw 14vh;
+  text-align: center;
+}
+.sh-index h1 {
+  font-size: clamp(45px, 5vw, 86px);
+  margin-bottom: 10px;
+}
+.sh-index p {
+  color: var(--quiet);
+  margin-bottom: 18px;
+}
+.sh-index > div {
+  margin: 8vh auto 0;
+  max-width: 1440px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8vh 4vw;
+}
+.sh-index button {
+  flex-direction: column;
+  gap: 18px;
+  font-size: 14px;
+}
+.sh-index img {
+  height: min(31vw, 420px);
+  width: 100%;
+  object-fit: contain;
+  transition: opacity 0.18s;
+}
+.sh-index button:hover img {
+  opacity: 0.87;
+}
+.sh-dialog {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: var(--paper);
+  height: 100%;
+  max-height: 100%;
+  width: 100%;
+  max-width: 100%;
+  margin: auto;
+}
+.sh-dialog::backdrop {
+  background: #26231d66;
+}
+.sh-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.sh-gallery .sh-close {
+  position: absolute;
+  z-index: 1;
+  top: 18px;
+  right: 18px;
+  background: var(--paper);
+}
+.sh-help {
+  width: min(92vw, 440px);
+  height: auto;
+  padding: 48px 38px 36px;
+}
+.sh-help p {
+  margin: 18px 0;
+  color: #504f48;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.sh-help article button {
+  padding-top: 10px;
+  font-weight: 600;
+}
+.sh-print {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+  padding: 4vh 5vw 0;
+}
+.sh-print button {
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+}
+.sh-print img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  max-width: none;
+}
+.sh-zoom {
+  padding: 0;
+}
+.sh-zoom button {
+  width: max-content;
+  min-width: 100%;
+  min-height: 100%;
+  height: max-content;
+  cursor: zoom-out;
+}
+.sh-zoom img {
+  width: auto;
+  height: auto;
+}
+.sh-controls {
+  flex: none;
+  height: 108px;
+  gap: 30px;
+  text-align: center;
+}
+.sh-controls > div {
+  width: 210px;
+}
+.sh-controls h2 {
+  font-size: 24px;
+}
+@media (max-width: 1050px) {
+  .sh-tools > span {
+    display: none;
+  }
+  .sh-caption h1 {
+    font-size: 23px;
+  }
+  .sh-tools {
+    flex: 0 0 auto;
+  }
+  .sh-caption {
+    flex: auto;
+  }
+  .sh-sequence {
+    gap: 12px;
+  }
+  .sh-tools button span {
+    display: none;
+  }
+}
+@media (max-width: 825px) {
+  .sh-top {
+    height: 64px;
+  }
+  .sh-gallery .sh-name {
+    font-size: 18px;
+    gap: 8px;
+  }
+  .sh-name svg {
+    width: 23px;
+  }
+  .sh-top nav {
+    gap: 0;
+  }
+  .sh-top nav button {
+    gap: 5px;
+    padding: 10px;
+    font-size: 14px;
+  }
+  .sh-small,
+  .sh-gallery .sh-fs {
+    display: none;
+  }
+  .sh-bottom {
+    display: grid;
+    height: auto;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    padding: 15px 16px max(15px, env(safe-area-inset-bottom));
+  }
+  .sh-sequence {
+    min-width: 0;
+    grid-column: 1/-1;
+    grid-row: 2;
+    gap: 10px;
+  }
+  .sh-strip {
+    flex: 1;
+    min-width: 0;
+    gap: 5px;
+    max-width: none;
+  }
+  .sh-strip button {
+    width: auto;
+    height: clamp(33px, 8vw, 51px);
+  }
+  .sh-caption span {
+    margin-top: 2px;
+    font-size: 13px;
+  }
+  .sh-tools button span {
+    display: inline;
+  }
+  .sh-tools > span {
+    display: block;
+    font-size: 13px;
+  }
+  .sh-tools {
+    gap: 4px;
+  }
+  .sh-index > div {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 34px 16px;
+  }
+  .sh-index img {
+    height: 52vw;
+  }
+  .sh-controls {
+    gap: 4px;
+  }
+  .sh-controls h2 {
+    font-size: 22px;
+  }
+  .sh-print {
+    padding: 66px 0 0;
+  }
+  .sh-zoom {
+    padding: 0;
+  }
+}
+@media (max-width: 420px) {
+  .sh-top {
+    padding: 0 12px;
+  }
+  .sh-top nav svg {
+    display: none;
+  }
+  .sh-tools > span {
+    font-size: 0;
+  }
+  .sh-tools > span:after {
+    content: 'Drag to look';
+    font-size: 13px;
+  }
+  .sh-caption h1 {
+    font-size: 19px;
+  }
+  .sh-gallery .sh-arrow {
+    width: 38px;
+    height: 38px;
+  }
+}
+@media (max-height: 700px) {
+  .sh-gallery .sh-view {
+    bottom: 3%;
+    padding: 8px 16px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .sh-gallery .sh-view {
+    left: auto;
+    right: 3%;
+    transform: none;
+  }
+}
+@media (max-height: 520px) {
+  .sh-top {
+    height: 48px;
+  }
+  .sh-bottom {
+    display: flex;
+    padding: 0 15px;
+    height: 64px;
+  }
+  .sh-caption h1 {
+    font-size: 18px;
+  }
+  .sh-caption span,
+  .sh-tools > span,
+  .sh-tools button span {
+    display: none;
+  }
+  .sh-sequence {
+    min-width: 0;
+    flex: 1;
+  }
+  .sh-strip {
+    max-width: 42vw;
+  }
+  .sh-strip button {
+    height: 32px;
+    width: auto;
+  }
+  .sh-controls {
+    height: 58px;
+  }
+  .sh-controls h2 {
+    font-size: 19px;
+  }
+  .sh-print {
+    padding-top: 10px;
+  }
+  .sh-help {
+    max-height: 98vh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sh-gallery * {
+    transition: none !important;
+  }
+}
+
+.sh-caption .sh-found {
+  color: var(--quiet);
+  font-size: 14px;
+  min-height: 26px;
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+.sh-found i {
+  display: flex;
+  gap: 4px;
+}
+.sh-found b {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid #90775c;
+}
+.sh-found b[data-found='true'] {
+  background: #93704f;
+}
+.sh-help article .sh-clue {
+  width: 100%;
+  text-align: left;
+  justify-content: space-between;
+  padding: 15px 0;
+  border-top: 1px solid #d6d1c8;
+}
+.sh-clue svg {
+  flex: none;
+}
+.sh-help article .sh-reset {
+  font-size: 14px;
+  color: var(--quiet);
+  margin-top: 12px;
+  text-decoration: underline;
+}
+@media (max-width: 1050px) {
+  .sh-caption .sh-found {
+    font-size: 12px;
+  }
+  .sh-caption .sh-found i {
+    display: none;
+  }
+}
+@media (max-width: 825px) {
+  .sh-caption .sh-found {
+    font-size: 13px;
+  }
+  .sh-caption .sh-found i {
+    display: flex;
+  }
+}
+@media (max-width: 340px) {
+  .sh-caption .sh-found i {
+    display: none;
+  }
+}
